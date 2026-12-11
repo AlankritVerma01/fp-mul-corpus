@@ -1,0 +1,100 @@
+{
+  "contract_id": "fp16_fp32_mul_to_fp32_v1",
+  "generated_utc": "2026-09-09T06:17:22.880983+00:00",
+  "status": "PASS",
+  "total_vector_rows": 1411396,
+  "mismatches": 0,
+  "checks_per_row": [
+    "integer reference",
+    "native exact binary64 product rounded to binary32",
+    "Berkeley SoftFloat 3e f16_to_f32 then f32_mul; canonical NaN"
+  ],
+  "directed_hand_expected_cases": 23,
+  "native_rounding_probes": 5,
+  "exhaustive_half_encodings": 65536,
+  "structured_finite_fp32_partners": [
+    "0x00000000",
+    "0x80000000",
+    "0x00000001",
+    "0x80000001",
+    "0x007fffff",
+    "0x807fffff",
+    "0x00800000",
+    "0x80800000",
+    "0x33800000",
+    "0xb3800000",
+    "0x3f000000",
+    "0x3f800000",
+    "0x3f800001",
+    "0x3fffffff",
+    "0x40000000",
+    "0x4b000001",
+    "0x7f000000",
+    "0x7f7fffff",
+    "0xff7fffff",
+    "0xbf800001"
+  ],
+  "random_seed": 20260909,
+  "random_rows": 100000,
+  "files": [
+    {
+      "path": "vectors/fp16_fp32_mul_to_fp32_v1_exhaustive.mem.gz",
+      "rows": 1310720,
+      "sha256": "50d3cdee94fa7614cbf5245412021f4545f9d603c1c4302282c2172d63dc89ce",
+      "uncompressed_sha256": "9fb680e85664999c73088515e037d9929f48b8501c25f953ef385334a5f15c61",
+      "bytes": 4218778,
+      "output_classes": {
+        "canonical_nan": 40924,
+        "infinity": 96288,
+        "negative_zero": 92182,
+        "normal": 796648,
+        "positive_zero": 92182,
+        "subnormal": 192496
+      }
+    },
+    {
+      "path": "vectors/fp16_fp32_mul_to_fp32_v1_adversarial.mem",
+      "rows": 676,
+      "sha256": "e461e7283c3ac2cc571e127294edf2d0570c75147488c1e360a9fd4529a804d5",
+      "uncompressed_sha256": "e461e7283c3ac2cc571e127294edf2d0570c75147488c1e360a9fd4529a804d5",
+      "bytes": 15548,
+      "output_classes": {
+        "canonical_nan": 97,
+        "infinity": 50,
+        "negative_zero": 31,
+        "normal": 324,
+        "positive_zero": 32,
+        "subnormal": 142
+      }
+    },
+    {
+      "path": "vectors/fp16_fp32_mul_to_fp32_v1_random.mem",
+      "rows": 100000,
+      "sha256": "9b415623abf783f148d81f3031a1f74355b323bfa9f68b99190e83315e9e4c51",
+      "uncompressed_sha256": "9b415623abf783f148d81f3031a1f74355b323bfa9f68b99190e83315e9e4c51",
+      "bytes": 2300000,
+      "output_classes": {
+        "canonical_nan": 3406,
+        "infinity": 1586,
+        "negative_zero": 2,
+        "normal": 93522,
+        "subnormal": 1484
+      }
+    }
+  ],
+  "contract_sha256": "e4e1822aa249732ad6e659751136de19d5ab46787c26467450fe2d466dd1b90f",
+  "reference_source_sha256": "11e12adf3126187ed00298b4743a3ff4ba608ffe7a70dc32b0fe522a978b6087",
+  "python": "3.14.6 (main, Jun 10 2026, 10:03:53) [Clang 21.0.0 (clang-2100.0.123.102)]",
+  "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+  "elapsed_seconds": 15.748690292006359,
+  "softfloat_library_sha256": "077f2fb9bcce7fb4010561519c8abe748641f6699a57f09a7d51267cba423d8c",
+  "softfloat_build_manifest_sha256": "d161fdb58d056256a7a59ab3e3db73f7e089a84d85555f52b47500928eb456a8",
+  "coverage_limit": "all binary16 encodings for 20 finite binary32 partners, plus selected adversarial and random pairs; not exhaustive 2^48 pairs",
+  "claim_limits": [
+    "result bits only; flags excluded",
+    "not IEEE certification",
+    "no RTL or GPU tested",
+    "no timing, area or power claim",
+    "minimal SoftFloat oracle build, not full TestFloat qualification"
+  ]
+}

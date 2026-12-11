@@ -1,0 +1,65 @@
+{
+  "contract_id": "fp16_bf16_mul_to_fp32_v0",
+  "version": 0,
+  "status": "Pilot numerical contract and test-vector groundwork; no RTL or hardware implementation is established by this file.",
+  "research_role": "Preserve the already demonstrated FP16 x BF16 multiply pilot for future verification. This operand pair is not a final research choice; the primary software research plan can independently study FP16 x FP32 linear operators.",
+  "operation": "multiply",
+  "inputs": {
+    "a": {
+      "name": "raw_a_fp16",
+      "width_bits": 16,
+      "encoding": "IEEE binary16",
+      "sign_bit": 15,
+      "exponent_bits": "14:10",
+      "fraction_bits": "9:0",
+      "exponent_bias": 15,
+      "subnormals": "Supported and interpreted at their exact nonzero values."
+    },
+    "b": {
+      "name": "raw_b_bf16",
+      "width_bits": 16,
+      "encoding": "BF16: sign 1, exponent 8, fraction 7",
+      "sign_bit": 15,
+      "exponent_bits": "14:7",
+      "fraction_bits": "6:0",
+      "exponent_bias": 127,
+      "subnormals": "Supported and interpreted at their exact nonzero values."
+    }
+  },
+  "output": {
+    "name": "expected_fp32",
+    "width_bits": 32,
+    "encoding": "IEEE binary32 bit pattern",
+    "sign_bit": 31,
+    "exponent_bits": "30:23",
+    "fraction_bits": "22:0",
+    "exponent_bias": 127,
+    "comparison": "Exact equality of all 32 result bits, including zero sign and the canonical NaN encoding."
+  },
+  "rounding_mode": "round_to_nearest_ties_to_even",
+  "finite_semantics": "Interpret both finite operands exactly, compute their exact real product, then round once to binary32. Input encodings are different even though both input words contain 16 bits.",
+  "underflow": "Gradual input and output underflow; no denormals-as-zero or flush-to-zero. A product rounded to zero retains the XOR of input signs.",
+  "overflow": "Return signed infinity when binary32 round-to-nearest-ties-to-even overflows.",
+  "special_values": {
+    "any_nan_operand": "Return canonical positive quiet NaN 0x7fc00000, including signaling NaN inputs.",
+    "zero_times_infinity": "Return canonical positive quiet NaN 0x7fc00000, in either operand order and for all signs.",
+    "infinity_times_nonzero_non_nan": "Return infinity with the XOR of input signs.",
+    "zero_times_finite": "Return zero with the XOR of input signs, including both zero operands.",
+    "canonical_quiet_nan_hex": "7fc00000"
+  },
+  "out_of_scope": [
+    "Addition, fused multiply-add, accumulation, dot products and matrix multiplication.",
+    "NaN payload or NaN sign propagation.",
+    "IEEE exception flags, signaling behavior, traps and alternative rounding modes.",
+    "Clocking, latency, throughput, handshakes, pipeline depth, reset behavior and electrical interfaces.",
+    "Claims of a native heterogeneous FPU, IEEE compliance certification, synthesis results, FPGA execution or silicon implementation."
+  ],
+  "vector_record": {
+    "width_bits": 64,
+    "text": "Exactly 16 lowercase ASCII hexadecimal digits per line, followed by LF.",
+    "fields_left_to_right": ["raw_a_fp16: 4 digits", "raw_b_bf16: 4 digits", "expected_fp32: 8 digits"],
+    "packed_word_bits": {"63:48": "raw_a_fp16", "47:32": "raw_b_bf16", "31:0": "expected_fp32"},
+    "endianness": "The text specifies integer bit positions and digit order. No host, bus or file-byte endianness is inferred."
+  },
+  "proof_boundary": "This contract describes integer input/output bit behavior. Passing the supplied software vectors is not exhaustive correctness proof or hardware execution evidence."
+}

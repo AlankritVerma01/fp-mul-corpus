@@ -1,0 +1,46 @@
+{
+  "python": "3.12.6",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "zlib_runtime": "1.2.12",
+  "fp32_reference_checks": [
+    "integer reference",
+    "native exact binary64 product rounded to binary32",
+    "Berkeley SoftFloat 3e f16_to_f32 then f32_mul; canonical NaN"
+  ],
+  "fp32_rows": 1411396,
+  "fp32_mismatches": 0,
+  "bf16_checks": {
+    "fresh_exact_reference_checks": 2050,
+    "independent_native_reference_checks": 2050,
+    "independently_parsed_roundtrip_checks": 2050,
+    "parsed_vector_exact_reference_checks": 2050,
+    "mismatches": 0,
+    "passed": true
+  },
+  "regenerated": [
+    {
+      "file": "fp16_bf16_mul_to_fp32_v0.mem",
+      "sha256": "4a9417c2258d1bb7f88ae74229bef34fb60998454de6703dc7cd613c7010a3d3",
+      "uncompressed_sha256": "4a9417c2258d1bb7f88ae74229bef34fb60998454de6703dc7cd613c7010a3d3",
+      "stored_bytes_match": true
+    },
+    {
+      "file": "fp16_fp32_mul_to_fp32_v1_adversarial.mem",
+      "sha256": "e461e7283c3ac2cc571e127294edf2d0570c75147488c1e360a9fd4529a804d5",
+      "uncompressed_sha256": "e461e7283c3ac2cc571e127294edf2d0570c75147488c1e360a9fd4529a804d5",
+      "stored_bytes_match": true
+    },
+    {
+      "file": "fp16_fp32_mul_to_fp32_v1_exhaustive.mem.gz",
+      "sha256": "50d3cdee94fa7614cbf5245412021f4545f9d603c1c4302282c2172d63dc89ce",
+      "uncompressed_sha256": "9fb680e85664999c73088515e037d9929f48b8501c25f953ef385334a5f15c61",
+      "stored_bytes_match": true
+    },
+    {
+      "file": "fp16_fp32_mul_to_fp32_v1_random.mem",
+      "sha256": "9b415623abf783f148d81f3031a1f74355b323bfa9f68b99190e83315e9e4c51",
+      "uncompressed_sha256": "9b415623abf783f148d81f3031a1f74355b323bfa9f68b99190e83315e9e4c51",
+      "stored_bytes_match": true
+    }
+  ]
+}

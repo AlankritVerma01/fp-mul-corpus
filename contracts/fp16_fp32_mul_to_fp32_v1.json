@@ -1,0 +1,36 @@
+{
+  "contract_id": "fp16_fp32_mul_to_fp32_v1",
+  "created": "2026-09-09",
+  "status": "frozen result-bit contract; software reference only; no RTL implementation",
+  "operation": "round_binary32(exact_value(binary16(a_bits)) * exact_value(binary32(b_bits)))",
+  "inputs": {
+    "a_bits": {"width": 16, "encoding": "IEEE binary16", "sign_bits": 1, "exponent_bits": 5, "fraction_bits": 10, "bias": 15},
+    "b_bits": {"width": 32, "encoding": "IEEE binary32", "sign_bits": 1, "exponent_bits": 8, "fraction_bits": 23, "bias": 127}
+  },
+  "output": {"name": "result_bits", "width": 32, "encoding": "IEEE binary32"},
+  "rounding": "round to nearest, ties to even; exactly one final rounding",
+  "subnormals": "gradual underflow on inputs and output; no flush-to-zero or denormals-are-zero",
+  "zero_sign": "XOR of operand sign bits, including nonzero finite products rounded to zero",
+  "overflow": "signed infinity when nearest-even rounding exceeds the largest finite binary32 result",
+  "nan": {
+    "result": "0x7fc00000",
+    "policy": "any NaN operand, or zero multiplied by infinity, returns positive canonical quiet NaN",
+    "payload_and_sign": "not propagated",
+    "signaling_nan": "recognized as NaN; no observable exception flag in v1"
+  },
+  "infinity": "infinity times a nonzero non-NaN operand returns infinity with XOR sign",
+  "exception_flags": {"included": false, "tininess_detection": "not observable because flags are excluded", "claim_limit": "result-bit specification, not full IEEE 754 conformance or certification"},
+  "future_rtl_interface": {
+    "kind": "combinational",
+    "ports": {"a_bits": "input logic [15:0]", "b_bits": "input logic [31:0]", "result_bits": "output logic [31:0]"},
+    "clock_reset_handshake": "none",
+    "timing": "no cycle or delay guarantee; compare both designs under identical input/output timing constraints",
+    "pipeline_extension": "requires a new interface contract version with matched latency, initiation interval, reset and handshake behavior"
+  },
+  "baseline": {
+    "numerical": "exact widening of binary16 a to binary32 followed by nearest-even binary32 multiplication, with canonicalized NaN output",
+    "hardware": "converter plus symmetric FP32 multiplier, including flattened jointly optimized composite; same result contract and timing constraints"
+  },
+  "serialization": {"format": "ASCII hex: aaaa bbbbbbbb rrrrrrrr newline", "field_order": ["a_bits", "b_bits", "result_bits"], "endianness": "hex fields represent integers; no byte ordering ambiguity", "comments": "none"},
+  "change_policy": "preserve v1; version any semantic/interface change; different from FP16 x BF16 pilot"
+}
